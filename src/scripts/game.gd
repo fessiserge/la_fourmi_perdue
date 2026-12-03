@@ -1,12 +1,15 @@
 extends Node2D
+
 const ARAIGNEE = preload("res://scenes/araignee.tscn")
 const COEUR = preload("res://assets/sprites/atlas_fourmi/decorations/coeur.png")
 const MIETTE = preload("res://scenes/miette.tscn")
+
 var suivre := false
 var temps_restant := 0.0
 var en_jeu := false
 var miettes_total := 0
 var miettes_ramassees := 0
+
 func _ready() -> void:
 	var lab = $Labyrinthe
 	var cam = $Camera2D
@@ -35,13 +38,26 @@ func _ready() -> void:
 		cam.zoom = Vector2(zoom, zoom)
 		await apercu(taille, ecran / zoom)
 		suivre = true
-	var araignee = ARAIGNEE.instantiate()
-	araignee.labyrinthe = lab	
-	araignee.cible = $Fourmi
-	araignee.a_mordu.connect(_on_mordue)
-	araignee.position = lab.position_de(lab.case_reine)
-	add_child(araignee)
+
+	placer_araignees()
 	en_jeu = true
+
+func placer_araignees() -> void:
+	var lab = $Labyrinthe
+	var nb: int = [1, 2, 4][GameManager.difficulte]
+	for i in nb:
+		var araignee = ARAIGNEE.instantiate()
+		araignee.labyrinthe = lab
+		araignee.cible = $Fourmi
+		araignee.vitesse = [50.0, 60.0, 75.0][GameManager.difficulte]
+		araignee.a_mordu.connect(_on_mordue)
+		var t: Vector2i = lab.case_reine * 2 + Vector2i.ONE
+		if i > 0:
+			t = lab.tuile_au_hasard()
+			while t.x + t.y < 12:
+				t = lab.tuile_au_hasard()
+		araignee.position = lab.centre_de(t)
+		add_child(araignee)
 
 func apercu(taille: Vector2, vue: Vector2) -> void:
 	var cam = $Camera2D
@@ -58,14 +74,14 @@ func apercu(taille: Vector2, vue: Vector2) -> void:
 func _process(delta: float) -> void:
 	if suivre:
 		$Camera2D.position = $Fourmi.position
-		
+
 	if en_jeu:
 		temps_restant -= delta
 		maj_chrono()
 		if temps_restant <= 0:
 			en_jeu = false
 			get_tree().change_scene_to_file.call_deferred("res://scenes/menus/defaite.tscn")
-		
+
 func _on_victoire() -> void:
 	if miettes_ramassees < miettes_total:
 		var tween := create_tween()
@@ -80,12 +96,12 @@ func _on_mordue(araignee) -> void:
 		return
 	GameManager.vies -= 1
 	maj_coeurs()
-	print("Vies : ", GameManager.vies)
 	if GameManager.vies <= 0:
+		en_jeu = false
 		get_tree().change_scene_to_file.call_deferred("res://scenes/menus/defaite.tscn")
 	else:
 		$Fourmi.repousser(araignee.global_position)
-	
+
 func maj_coeurs() -> void:
 	for c in %Coeurs.get_children():
 		c.queue_free()
@@ -100,7 +116,6 @@ func maj_coeurs() -> void:
 func maj_chrono() -> void:
 	var t := int(ceil(maxf(temps_restant, 0)))
 	%Chrono.text = "%d:%02d" % [t / 60, t % 60]
-	
 
 func placer_miettes() -> void:
 	var lab = $Labyrinthe

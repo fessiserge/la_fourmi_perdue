@@ -6,6 +6,7 @@
 [ext_resource type="Script" uid="uid://ja7hv2vds5kg" path="res://scripts/labyrinthe.gd" id="2_lbhrr"]
 [ext_resource type="PackedScene" uid="uid://djgjmplkvyddr" path="res://scenes/reine.tscn" id="4_p57ef"]
 [ext_resource type="Script" uid="uid://dptu5biruux3t" path="res://scripts/reine.gd" id="5_p57ef"]
+[ext_resource type="PackedScene" uid="uid://uwjskt370wyr" path="res://scenes/menus/pause_menu.tscn" id="7_u5sy4"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("1_lnu2h")
@@ -64,3 +65,5 @@ text = "0:00"
 unique_name_in_owner = true
 layout_mode = 2
 theme_override_font_sizes/font_size = 28
+
+[node name="PauseMenu" parent="." unique_id=1505578255 instance=ExtResource("7_u5sy4")]
