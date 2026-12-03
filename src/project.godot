@@ -23,6 +23,7 @@ buses/default_bus_layout="uid://1pk1noussxed"
 
 GameManager="*uid://bk46saeyupxsa"
 Musique="*uid://em2ph1ejo3t3"
+DebugOverlay="*uid://iyejxlrpbilc"
 
 [input]
 
