@@ -8,6 +8,7 @@ func _ready() -> void:
 func _on_body_entered(body: Node2D) -> void:
 	if body is Fourmi:
 		ramassee.emit()
+		Musique.effet(preload("res://assets/music/miette.wav"))
 		set_deferred("monitoring", false)
 		var tween := create_tween()
 		tween.tween_property(self, "scale", Vector2(1.6, 1.6), 0.15)

@@ -3,6 +3,7 @@ extends Node2D
 const ARAIGNEE = preload("res://scenes/araignee.tscn")
 const COEUR = preload("res://assets/sprites/atlas_fourmi/decorations/coeur.png")
 const MIETTE = preload("res://scenes/miette.tscn")
+const BANDE := 56.0
 
 var suivre := false
 var temps_restant := 0.0
@@ -24,19 +25,22 @@ func _ready() -> void:
 
 	var taille := Vector2(lab.largeur * 2 + 1, lab.hauteur * 2 + 1) * 32
 	var ecran := get_viewport_rect().size
+	var zone := Vector2(ecran.x, ecran.y - BANDE)
+	var zoom: float
+	if GameManager.difficulte < 2:
+		zoom = maxf(zone.x / taille.x, zone.y / taille.y)
+	else:
+		zoom = zone.y / taille.y
+	cam.zoom = Vector2(zoom, zoom)
 	cam.limit_left = 0
-	cam.limit_top = 0
+	cam.limit_top = -int(BANDE / zoom)
 	cam.limit_right = int(taille.x)
 	cam.limit_bottom = int(taille.y)
 
 	if GameManager.difficulte < 2:
-		var zoom := maxf(ecran.x / taille.x, ecran.y / taille.y)
-		cam.zoom = Vector2(zoom, zoom)
-		cam.position = taille / 2
+		cam.position = Vector2(taille.x / 2, taille.y / 2 - BANDE / zoom / 2)
 	else:
-		var zoom := ecran.y / taille.y
-		cam.zoom = Vector2(zoom, zoom)
-		await apercu(taille, ecran / zoom)
+		await apercu(taille, ecran / zoom, zoom)
 		suivre = true
 
 	placer_araignees()
@@ -59,10 +63,10 @@ func placer_araignees() -> void:
 		araignee.position = lab.centre_de(t)
 		add_child(araignee)
 
-func apercu(taille: Vector2, vue: Vector2) -> void:
+func apercu(taille: Vector2, vue: Vector2, zoom: float) -> void:
 	var cam = $Camera2D
 	$Fourmi.process_mode = Node.PROCESS_MODE_DISABLED
-	cam.position = vue / 2
+	cam.position = Vector2(vue.x / 2, taille.y / 2 - BANDE / zoom / 2)
 	var tween := create_tween()
 	tween.tween_interval(0.5)
 	tween.tween_property(cam, "position:x", taille.x - vue.x / 2, 4.0)
@@ -88,6 +92,8 @@ func _on_victoire() -> void:
 		%Miettes.modulate = Color.RED
 		tween.tween_property(%Miettes, "modulate", Color.WHITE, 1.0)
 		return
+	var temps_total: float = [90.0, 150.0, 240.0][GameManager.difficulte]
+	GameManager.ajouter_score(temps_total - temps_restant)
 	en_jeu = false
 	get_tree().change_scene_to_file.call_deferred("res://scenes/menus/victoire.tscn")
 
@@ -95,6 +101,7 @@ func _on_mordue(araignee) -> void:
 	if $Fourmi.invincible:
 		return
 	GameManager.vies -= 1
+	Musique.effet(preload("res://assets/music/morsure.wav"))
 	maj_coeurs()
 	if GameManager.vies <= 0:
 		en_jeu = false

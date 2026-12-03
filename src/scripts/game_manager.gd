@@ -23,3 +23,19 @@ func charger() -> void:
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Musique"), config.get_value("audio", "musique", 0.0))
 	AudioServer.set_bus_volume_db(AudioServer.get_bus_index("Effets"), config.get_value("audio", "effets", 0.0))
 	difficulte = config.get_value("jeu", "difficulte", 1)
+
+const FICHIER_SCORES := "user://scores.cfg"
+
+func ajouter_score(temps: float) -> void:
+	var config := ConfigFile.new()
+	config.load(FICHIER_SCORES)
+	var liste: Array = config.get_value("scores", str(difficulte), [])
+	liste.append(temps)
+	liste.sort()
+	config.set_value("scores", str(difficulte), liste.slice(0, 5))
+	config.save(FICHIER_SCORES)
+
+func lire_scores(diff: int) -> Array:
+	var config := ConfigFile.new()
+	config.load(FICHIER_SCORES)
+	return config.get_value("scores", str(diff), [])

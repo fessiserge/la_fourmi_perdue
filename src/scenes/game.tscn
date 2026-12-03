@@ -38,6 +38,13 @@ position = Vector2(364, 194)
 
 [node name="HUD" type="CanvasLayer" parent="." unique_id=1740169077]
 
+[node name="Bandeau" type="ColorRect" parent="HUD" unique_id=101720861]
+anchors_preset = 10
+anchor_right = 1.0
+offset_bottom = 56.0
+grow_horizontal = 2
+color = Color(0.16862746, 0.11372549, 0.07058824, 1)
+
 [node name="MarginContainer" type="MarginContainer" parent="HUD" unique_id=330311256]
 anchors_preset = 10
 anchor_right = 1.0

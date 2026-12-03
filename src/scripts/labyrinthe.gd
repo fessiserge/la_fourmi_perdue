@@ -2,6 +2,9 @@ extends TileMapLayer
 
 const SOL := Vector2i(0, 0)
 const MUR := Vector2i(1, 0)
+const DOSSIER_DECO := "res://assets/sprites/atlas_fourmi/decorations/"
+const DECO_MUR := ["champignon", "champignons", "champignon_grand", "buisson", "buisson_rond", "buisson_petit", "plante", "plante_2", "plante_3", "fleurs", "fleur", "souche", "rocher", "caillou_mousse"]
+const DECO_SOL := ["caillou", "caillou_2", "caillou_3", "fleur"]
 
 @export var largeur := 17
 @export var hauteur := 9
@@ -29,6 +32,7 @@ func generer() -> void:
 		for y in range(hauteur * 2 + 1):
 			set_cell(Vector2i(x, y), 0, MUR)
 	creuser(Vector2i.ZERO)
+	decorer()
 func creuser(depart: Vector2i) -> void:
 	var pile: Array[Vector2i] = [depart]
 	var visitees := {depart: true}
@@ -106,3 +110,26 @@ func chemin(depart: Vector2i, arrivee: Vector2i) -> Array[Vector2i]:
 func tuile_au_hasard() -> Vector2i:
 	var case_lab := Vector2i(randi_range(0, largeur - 1), randi_range(0, hauteur - 1))
 	return case_lab * 2 + Vector2i.ONE
+func decorer() -> void:
+	for x in range(largeur * 2 + 1):
+		for y in range(hauteur * 2 + 1):
+			var t := Vector2i(x, y)
+			if y == 0:
+				continue
+			if est_sol(t):
+				if randf() < 0.04:
+					poser_deco(t, DECO_SOL.pick_random(), 14.0)
+			elif randf() < 0.18:
+				poser_deco(t, DECO_MUR.pick_random(), 28.0)
+
+func poser_deco(t: Vector2i, nom: String, taille: float) -> void:
+	var chemin := DOSSIER_DECO + nom + ".png"
+	if not ResourceLoader.exists(chemin):
+		return
+	var s := Sprite2D.new()
+	s.texture = load(chemin)
+	var echelle := taille / maxf(s.texture.get_width(), s.texture.get_height())
+	s.scale = Vector2(echelle, echelle)
+	s.position = map_to_local(t) + Vector2(randf_range(-4, 4), randf_range(-4, 4))
+	s.flip_h = randf() < 0.5
+	add_child(s)

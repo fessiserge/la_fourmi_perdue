@@ -42,6 +42,7 @@ layout_mode = 2
 text = "Meilleurs résultats"
 
 [node name="Liste" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=1490324941]
+unique_name_in_owner = true
 layout_mode = 2
 text = "Aucun résultat pour l'instant"
 

@@ -1,6 +1,7 @@
 extends Control
 
 func _ready() -> void:
+	Musique.effet(preload("res://assets/music/victoire.wav"))
 	%RejouerButton.pressed.connect(_on_rejouer)
 	%MenuButton.pressed.connect(_on_menu)
 	%RejouerButton.grab_focus()
