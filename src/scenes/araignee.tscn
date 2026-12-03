@@ -1,11 +1,80 @@
 [gd_scene format=3 uid="uid://cipti6s62i0km"]
 
 [ext_resource type="Script" uid="uid://dtnne1angyiam" path="res://scripts/araignee.gd" id="1_853d5"]
-[ext_resource type="Texture2D" uid="uid://cxb3porl8tnem" path="res://assets/sprites/atlas_fourmi/decorations/araignee.png" id="1_covi8"]
+[ext_resource type="Texture2D" uid="uid://dybp8d3vlk4gk" path="res://assets/sprites/araignee_anim.png" id="2_bs3fa"]
 [ext_resource type="Script" uid="uid://b7m8pwm0epkma" path="res://scripts/states/state_machine.gd" id="3_gvk3d"]
 [ext_resource type="Script" uid="uid://dw1awldlw7f8y" path="res://scripts/states/araignee_patrouille.gd" id="4_bs3fa"]
 [ext_resource type="Script" uid="uid://dosujk4l0cgba" path="res://scripts/states/araignee_poursuite.gd" id="5_k7uft"]
 [ext_resource type="Script" uid="uid://ue8roiehpfjk" path="res://scripts/states/araignee_etourdie.gd" id="6_gnqf8"]
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_k7uft"]
+atlas = ExtResource("2_bs3fa")
+region = Rect2(0, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_gnqf8"]
+atlas = ExtResource("2_bs3fa")
+region = Rect2(64, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_wvagf"]
+atlas = ExtResource("2_bs3fa")
+region = Rect2(128, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_3u3kw"]
+atlas = ExtResource("2_bs3fa")
+region = Rect2(192, 64, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_lqhna"]
+atlas = ExtResource("2_bs3fa")
+region = Rect2(0, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_cugav"]
+atlas = ExtResource("2_bs3fa")
+region = Rect2(64, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_64qna"]
+atlas = ExtResource("2_bs3fa")
+region = Rect2(128, 0, 64, 64)
+
+[sub_resource type="AtlasTexture" id="AtlasTexture_4ta6d"]
+atlas = ExtResource("2_bs3fa")
+region = Rect2(192, 0, 64, 64)
+
+[sub_resource type="SpriteFrames" id="SpriteFrames_wygev"]
+animations = [{
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_k7uft")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_gnqf8")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_wvagf")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_3u3kw")
+}],
+"loop": 1,
+"name": &"idle",
+"speed": 6.0
+}, {
+"frames": [{
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_lqhna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_cugav")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_64qna")
+}, {
+"duration": 1.0,
+"texture": SubResource("AtlasTexture_4ta6d")
+}],
+"loop": 1,
+"name": &"walk",
+"speed": 10.0
+}]
 
 [sub_resource type="CircleShape2D" id="CircleShape2D_wygev"]
 radius = 12.0
@@ -18,9 +87,10 @@ collision_layer = 4
 motion_mode = 1
 script = ExtResource("1_853d5")
 
-[node name="Sprite2D" type="Sprite2D" parent="." unique_id=552516046]
-scale = Vector2(0.2, 0.2)
-texture = ExtResource("1_covi8")
+[node name="Sprite" type="AnimatedSprite2D" parent="." unique_id=656501126]
+scale = Vector2(0.5, 0.5)
+sprite_frames = SubResource("SpriteFrames_wygev")
+animation = &"idle"
 
 [node name="CollisionShape2D" type="CollisionShape2D" parent="." unique_id=1451514910]
 shape = SubResource("CircleShape2D_wygev")
