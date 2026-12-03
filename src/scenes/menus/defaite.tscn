@@ -60,3 +60,8 @@ text = "Menu principal"
 unique_name_in_owner = true
 layout_mode = 2
 text = "Rejouer"
+
+[node name="QuitterButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=946206063]
+unique_name_in_owner = true
+layout_mode = 2
+text = "Quitter"

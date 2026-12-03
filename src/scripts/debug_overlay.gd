@@ -16,6 +16,5 @@ func _process(delta: float) -> void:
 	memoire_max = maxf(memoire_max, memoire)
 	if not visible:
 		return
-	%Infos.text = "FPS : %d\nMémoire : %.1f Mo\nMémoire min : %.1f Mo\nMémoire max : %.1f Mo\nNœuds : %d" % [
-		Engine.get_frames_per_second(), memoire, memoire_min, memoire_max,
-		Performance.get_monitor(Performance.OBJECT_NODE_COUNT)]
+	%Infos.text = "FPS : %d\nMémoire : %.1f Mo\nMémoire min : %.1f Mo\nMémoire max : %.1f Mo" % [
+		Engine.get_frames_per_second(), memoire, memoire_min, memoire_max]

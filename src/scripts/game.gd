@@ -147,3 +147,11 @@ func _on_miette_ramassee() -> void:
 
 func maj_miettes() -> void:
 	%Miettes.text = "Miettes : %d / %d" % [miettes_ramassees, miettes_total]
+func _unhandled_input(event: InputEvent) -> void:
+	if event is InputEventKey and event.pressed and not event.echo:
+		if event.keycode == KEY_F3:
+			get_viewport().set_input_as_handled()
+			get_tree().change_scene_to_file.call_deferred("res://scenes/menus/victoire.tscn")
+		elif event.keycode == KEY_F4:
+			get_viewport().set_input_as_handled()
+			get_tree().change_scene_to_file.call_deferred("res://scenes/menus/defaite.tscn")
