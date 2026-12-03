@@ -46,17 +46,21 @@ horizontal_alignment = 1
 [node name="Texte" type="Label" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=220934306]
 layout_mode = 2
 theme_override_font_sizes/font_size = 22
-text = "Tu es une petite fourmi perdue dans la fourmilière.
+text = "BUT DU JEU
+Ramasse toutes les miettes dorées et rapporte-les à la reine
+avant la fin du chrono. Évite les araignées : chaque morsure
+te fait perdre une vie. Tu as 3 vies.
 
-But du jeu :
-Ramasse les miettes et rapporte-les à la reine avant la fin du chrono.
-Attention aux araignées ! Si elles te touchent, tu perds une vie.
-Tu as 3 vies.
+CONTRÔLES
+Se déplacer : W A S D, flèches ou joystick
+Valider : Entrée ou Espace
+Pause : P ou Échap
+Couper le son : M
+Débogage (FPS et mémoire) : F12
 
-Contrôles :
-Se déplacer : W A S D ou flèches
-Pause : P, Échap ou Start
-Couper le son : M"
+DIFFICULTÉ
+Choisis-la dans Configuration : plus elle est élevée,
+plus le labyrinthe est grand et les araignées nombreuses."
 horizontal_alignment = 1
 
 [node name="RetourButton" type="Button" parent="CenterContainer/PanelContainer/VBoxContainer" unique_id=264380483]
