@@ -16,7 +16,8 @@ func _ready() -> void:
 func _on_morsure(body: Node2D) -> void:
 	if body is Fourmi:
 		a_mordu.emit(self)
-
+		var sm = $StateMachine
+		sm.on_child_transition(sm.current_state, "etourdie")
 func aller_vers(tuile: Vector2i) -> void:
 	chemin = labyrinthe.chemin(labyrinthe.tuile_de(global_position), tuile)
 	if not chemin.is_empty():

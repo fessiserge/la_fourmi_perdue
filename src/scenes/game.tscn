@@ -7,6 +7,7 @@
 [ext_resource type="PackedScene" uid="uid://djgjmplkvyddr" path="res://scenes/reine.tscn" id="4_p57ef"]
 [ext_resource type="Script" uid="uid://dptu5biruux3t" path="res://scripts/reine.gd" id="5_p57ef"]
 [ext_resource type="PackedScene" uid="uid://uwjskt370wyr" path="res://scenes/menus/pause_menu.tscn" id="7_u5sy4"]
+[ext_resource type="Script" uid="uid://5ytuqhtwjahn" path="res://scripts/debug_dessin.gd" id="8_gee14"]
 
 [sub_resource type="TileSetAtlasSource" id="TileSetAtlasSource_iywne"]
 texture = ExtResource("1_lnu2h")
@@ -77,3 +78,4 @@ theme_override_font_sizes/font_size = 28
 
 [node name="DebugDessin" type="Node2D" parent="." unique_id=723115956]
 z_index = 100
+script = ExtResource("8_gee14")
